@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <title>智能家居控制 v5.0 完整版</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+            --info-color: #2196f3;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --text-muted: #999;
+            --bg-primary: #f5f5f5;
+            --bg-card: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.16);
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        .dark-mode {
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #808080;
+            --bg-primary: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --border-color: #2d2d2d;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background var(--transition-normal);
+        }
+        
+        .app-container {
+            max-width: 428px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            position: relative;
+            transition: background var(--transition-normal);
+        }
+        
+        /* 引导页 */
+        .onboarding {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        .onboarding.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .onboarding-slides {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+        
+        .onboarding-slide {
+            min-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+        
+        .onboarding-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .onboarding-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .onboarding-desc {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .onboarding-dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .onboarding-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all var(--transition-normal);
+        }
+        
+        .onboarding-dot.active {
+            width: 24px;
+            border-radius: 4px;
+            background: white;
+        }
+        
+        .onboarding-buttons {
+            padding: 20px 40px 40px;
+        }
+        
+        .onboarding-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .onboarding-btn.primary {
+            background: white;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        
+        .onboarding-btn.secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        /* 离线提示 */
+        .offline-banner {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 428px;
+            background: var(--warning-color);
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 14px;
+            z-index: 1500;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-100%); }
+            to { transform: translateX(-50%) translateY(0); }
+        }
+        
+        .offline-banner.show {
+            display: block;
+        }
+        
+        /* 帮助提示 */
+        .help-tooltip {
+            position: fixed;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow-lg);
+            max-width: 280px;
+            z-index: 1200;
+            display: none;
+            animation: scaleIn 0.3s ease;
+        }
+        
+        .help-tooltip.show {
+            display: block;
+        }
+        
+        .help-tooltip::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid var(--bg-card);
+            top: -8px;
+            left: 20px;
+        }
+        
+        .help-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .help-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        .help-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: var(--bg-primary);
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 操作反馈 */
+        .feedback-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .feedback-success {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 80px;
+            height: 80px;
+            background: var(--success-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            z-index: 1100;
+            transition: transform 0.3s ease;
+        }
+        
+        .feedback-success.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* 页面容器 */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* 动画定义 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        /* 头部 */
+        .header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 20px;
+            padding-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-title {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .header-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .header-btn:active {
+            transform: scale(0.95);
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .header-btn .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 18px;
+            height: 18px;
+            background: var(--danger-color);
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 帮助按钮 */
+        .help-btn {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+        
+        .help-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* 卡片样式 */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-help {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--info-color);
+            color: white;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 设备网格 */
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+        
+        .device-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .device-card:active {
+            transform: scale(0.98);
+        }
+        
+        .device-card.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        
+        .device-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .device-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .device-card.active .device-name {
+            color: white;
+        }
+        
+        .device-status {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .device-card.active .device-status {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .device-toggle {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 44px;
+            height: 24px;
+            background: var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+        
+        .device-toggle.active {
+            background: var(--success-color);
+        }
+        
+        .device-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all var(--transition-normal);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .device-toggle.active::after {
+            left: 22px;
+        }
+        
+        /* 场景列表 */
+        .scene-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 16px;
+            padding-right: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .scene-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .scene-card {
+            min-width: 140px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-align: center;
+        }
+        
+        .scene-card:active {
+            transform: scale(0.95);
+        }
+        
+        .scene-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        
+        .scene-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .stat-change {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        .stat-change.positive {
+            color: var(--success-color);
+        }
+        
+        .stat-change.negative {
+            color: var(--danger-color);
+        }
+        
+        /* Toast提示 */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all var(--transition-normal);
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 428px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+        }
+        
+        .nav-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+        }
+        
+        .nav-item.active .nav-icon,
+        .nav-item.active .nav-label {
+            color: var(--primary-color);
+        }
+        
+        /* 设置页面 */
+        .settings-section {
+            padding: 16px;
+        }
+        
+        .settings-group {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .settings-group-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 12px 16px 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .settings-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+        
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        
+        .settings-item:active {
+            background: var(--bg-primary);
+        }
+        
+        .settings-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .settings-icon.blue {
+            background: rgba(33, 150, 243, 0.1);
+            color: var(--info-color);
+        }
+        
+        .settings-icon.green {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .settings-icon.orange {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .settings-icon.purple {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .settings-content {
+            flex: 1;
+        }
+        
+        .settings-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .settings-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        
+        .settings-arrow {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+        
+        .settings-toggle {
+            width: 44px;
+            height: 24px;
+            background: var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+        
+        .settings-toggle.active {
+            background: var(--success-color);
+        }
+        
+        .settings-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all var(--transition-normal);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .settings-toggle.active::after {
+            left: 22px;
+        }
+        
+        /* 用户信息卡片 */
+        .user-card {
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .user-role {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        /* 消息中心 */
+        .message-list {
+            padding: 16px;
+        }
+        
+        .message-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: 12px;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .message-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .message-icon.info {
+            background: rgba(33, 150, 243, 0.1);
+            color: var(--info-color);
+        }
+        
+        .message-icon.warning {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .message-icon.danger {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .message-icon.success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .message-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 引导页 -->
+        <div class="onboarding" id="onboarding">
+            <div class="onboarding-slides" id="onboardingSlides">
+                <div class="onboarding-slide">
+                    <div class="onboarding-icon">🏠</div>
+                    <div class="onboarding-title">欢迎来到智能家居</div>
+                    <div class="onboarding-desc">一键控制家中所有智能设备<br>让生活更便捷、更舒适</div>
+                </div>
+                <div class="onboarding-slide">
+                    <div class="onboarding-icon">💡</div>
+                    <div class="onboarding-title">智能场景联动</div>
+                    <div class="onboarding-desc">设置回家、睡眠、离家等场景<br>自动执行设备联动</div>
+                </div>
+                <div class="onboarding-slide">
+                    <div class="onboarding-icon">📊</div>
+                    <div class="onboarding-title">能耗实时监控</div>
+                    <div class="onboarding-desc">查看设备能耗统计<br>合理用电，节约能源</div>
+                </div>
+                <div class="onboarding-slide">
+                    <div class="onboarding-icon">🔒</div>
+                    <div class="onboarding-title">安全可靠</div>
+                    <div class="onboarding-desc">支持生物识别登录<br>数据加密传输，保护隐私</div>
+                </div>
+            </div>
+            <div class="onboarding-dots" id="onboardingDots">
+                <div class="onboarding-dot active"></div>
+                <div class="onboarding-dot"></div>
+                <div class="onboarding-dot"></div>
+                <div class="onboarding-dot"></div>
+            </div>
+            <div class="onboarding-buttons">
+                <button class="onboarding-btn primary" id="onboardingNext" onclick="nextSlide()">开始体验</button>
+                <button class="onboarding-btn secondary" onclick="skipOnboarding()">跳过引导</button>
+            </div>
+        </div>
+        
+        <!-- 离线提示 -->
+        <div class="offline-banner" id="offlineBanner">
+            ⚠️ 网络连接已断开，部分功能可能不可用
+        </div>
+        
+        <!-- 操作反馈 -->
+        <div class="feedback-success" id="feedbackSuccess">✓</div>
+        
+        <!-- 帮助提示 -->
+        <div class="help-tooltip" id="helpTooltip">
+            <button class="help-close" onclick="hideHelp()">×</button>
+            <div class="help-title" id="helpTitle">提示标题</div>
+            <div class="help-text" id="helpText">提示内容</div>
+        </div>
+        
+        <!-- 主页 -->
+        <div id="homePage" class="page active">
+            <div class="header">
+                <div class="header-content">
+                    <div>
+                        <div class="header-title">我的家</div>
+                        <div class="header-subtitle">欢迎回来，主人</div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="header-btn" onclick="showPage('messagePage')">
+                            🔔
+                            <span class="badge">3</span>
+                        </button>
+                        <button class="header-btn" onclick="toggleDarkMode()">🌙</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 快速统计 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">活跃设备</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-change positive">↑ 2个</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">今日能耗</div>
+                    <div class="stat-value">8.5<span style="font-size:14px">kWh</span></div>
+                    <div class="stat-change negative">↑ 12%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">室内温度</div>
+                    <div class="stat-value">24°C</div>
+                    <div class="stat-change positive">舒适</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">室内湿度</div>
+                    <div class="stat-value">65%</div>
+                    <div class="stat-change positive">正常</div>
+                </div>
+            </div>
+            
+            <!-- 场景 -->
+            <div class="card">
+                <div class="card-title">
+                    快捷场景
+                    <button class="card-help" onclick="showHelp('scene', event)">?</button>
+                </div>
+                <div class="scene-scroll">
+                    <div class="scene-card" onclick="executeScene('home', event)">
+                        <div class="scene-icon">🏠</div>
+                        <div class="scene-name">回家模式</div>
+                    </div>
+                    <div class="scene-card" onclick="executeScene('sleep', event)">
+                        <div class="scene-icon">🌙</div>
+                        <div class="scene-name">睡眠模式</div>
+                    </div>
+                    <div class="scene-card" onclick="executeScene('leave', event)">
+                        <div class="scene-icon">🚪</div>
+                        <div class="scene-name">离家模式</div>
+                    </div>
+                    <div class="scene-card" onclick="executeScene('movie', event)">
+                        <div class="scene-icon">🎬</div>
+                        <div class="scene-name">观影模式</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 设备 -->
+            <div class="card">
+                <div class="card-title">
+                    我的设备
+                    <button class="card-help" onclick="showHelp('device', event)">?</button>
+                </div>
+                <div class="device-grid" id="deviceGrid">
+                    <!-- 设备卡片将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 消息中心页 -->
+        <div id="messagePage" class="page">
+            <div class="header">
+                <div class="header-content">
+                    <div>
+                        <div class="header-title">消息中心</div>
+                        <div class="header-subtitle">3条未读消息</div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="header-btn" onclick="markAllRead()">✓</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="message-list" id="messageList">
+                <!-- 消息列表将通过JS动态生成 -->
+            </div>
+        </div>
+        
+        <!-- 设置页 -->
+        <div id="settingsPage" class="page">
+            <div class="header">
+                <div class="header-content">
+                    <div>
+                        <div class="header-title">设置</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="user-card">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <div class="user-name">张三</div>
+                    <div class="user-role">家庭管理员</div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <div class="settings-group">
+                    <div class="settings-group-title">家庭管理</div>
+                    <div class="settings-item">
+                        <div class="settings-icon blue">🏠</div>
+                        <div class="settings-content">
+                            <div class="settings-label">我的家</div>
+                            <div class="settings-desc">管理家庭信息</div>
+                        </div>
+                        <div class="settings-arrow">›</div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-icon green">👥</div>
+                        <div class="settings-content">
+                            <div class="settings-label">家庭成员</div>
+                            <div class="settings-desc">3位成员</div>
+                        </div>
+                        <div class="settings-arrow">›</div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-icon orange">📱</div>
+                        <div class="settings-content">
+                            <div class="settings-label">设备管理</div>
+                            <div class="settings-desc">12个设备</div>
+                        </div>
+                        <div class="settings-arrow">›</div>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-group-title">通知设置</div>
+                    <div class="settings-item">
+                        <div class="settings-icon purple">🔔</div>
+                        <div class="settings-content">
+                            <div class="settings-label">推送通知</div>
+                        </div>
+                        <div class="settings-toggle active" onclick="toggleSetting(this, '推送通知')"></div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-icon orange">⚠️</div>
+                        <div class="settings-content">
+                            <div class="settings-label">设备告警</div>
+                        </div>
+                        <div class="settings-toggle active" onclick="toggleSetting(this, '设备告警')"></div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-icon blue">📧</div>
+                        <div class="settings-content">
+                            <div class="settings-label">邮件通知</div>
+                        </div>
+                        <div class="settings-toggle" onclick="toggleSetting(this, '邮件通知')"></div>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-group-title">应用设置</div>
+                    <div class="settings-item">
+                        <div class="settings-icon purple">🌙</div>
+                        <div class="settings-content">
+                            <div class="settings-label">深色模式</div>
+                        </div>
+                        <div class="settings-toggle" id="darkModeToggle" onclick="toggleDarkMode()"></div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-icon green">❓</div>
+                        <div class="settings-content">
+                            <div class="settings-label">显示引导页</div>
+                        </div>
+                        <div class="settings-arrow" onclick="showOnboarding()">›</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 帮助按钮 -->
+        <button class="help-btn" id="helpBtn" onclick="showContextHelp()">?</button>
+        
+        <!-- 底部导航 -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="showPage('homePage')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">首页</div>
+            </div>
+            <div class="nav-item" onclick="showPage('messagePage')">
+                <div class="nav-icon">🔔</div>
+                <div class="nav-label">消息</div>
+            </div>
+            <div class="nav-item" onclick="showPage('settingsPage')">
+                <div class="nav-icon">⚙️</div>
+                <div class="nav-label">设置</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        // API配置
+        const API_BASE = 'http://10.0.2.2:3000';
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let devices = [];
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            checkFirstLaunch();
+            loadDevices();
+            loadMessages();
+            setupOfflineDetection();
+            setupRippleEffect();
+        });
+        
+        // 检查是否首次启动
+        function checkFirstLaunch() {
+            const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding');
+            if (!hasSeenOnboarding) {
+                document.getElementById('onboarding').classList.remove('hidden');
+            } else {
+                document.getElementById('onboarding').classList.add('hidden');
+            }
+        }
+        
+        // 引导页下一张
+        function nextSlide() {
+            currentSlide++;
+            if (currentSlide >= totalSlides) {
+                skipOnboarding();
+                return;
+            }
+            
+            const slides = document.getElementById('onboardingSlides');
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // 更新按钮文字
+            const btn = document.getElementById('onboardingNext');
+            if (currentSlide === totalSlides - 1) {
+                btn.textContent = '立即开始';
+            } else {
+                btn.textContent = '下一步';
+            }
+            
+            // 更新指示器
+            updateDots();
+        }
+        
+        // 跳过引导
+        function skipOnboarding() {
+            document.getElementById('onboarding').classList.add('hidden');
+            localStorage.setItem('hasSeenOnboarding', 'true');
+            showFeedback('✓');
+        }
+        
+        // 显示引导页
+        function showOnboarding() {
+            currentSlide = 0;
+            document.getElementById('onboarding').classList.remove('hidden');
+            document.getElementById('onboardingSlides').style.transform = 'translateX(0)';
+            document.getElementById('onboardingNext').textContent = '开始体验';
+            updateDots();
+        }
+        
+        // 更新指示器
+        function updateDots() {
+            const dots = document.querySelectorAll('.onboarding-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // 离线检测
+        function setupOfflineDetection() {
+            window.addEventListener('online', () => {
+                document.getElementById('offlineBanner').classList.remove('show');
+                showToast('网络已恢复');
+            });
+            
+            window.addEventListener('offline', () => {
+                document.getElementById('offlineBanner').classList.add('show');
+            });
+            
+            // 初始检查
+            if (!navigator.onLine) {
+                document.getElementById('offlineBanner').classList.add('show');
+            }
+        }
+        
+        // 涟漪效果
+        function setupRippleEffect() {
+            document.querySelectorAll('.device-card, .scene-card, .settings-item, .nav-item').forEach(el => {
+                el.addEventListener('click', createRipple);
+            });
+        }
+        
+        function createRipple(event) {
+            const element = event.currentTarget;
+            const ripple = document.createElement('span');
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.classList.add('feedback-ripple');
+            
+            element.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        }
+        
+        // 显示操作反馈
+        function showFeedback(icon = '✓') {
+            const feedback = document.getElementById('feedbackSuccess');
+            feedback.textContent = icon;
+            feedback.classList.add('show');
+            
+            setTimeout(() => {
+                feedback.classList.remove('show');
+            }, 1000);
+        }
+        
+        // 显示帮助提示
+        function showHelp(type, event) {
+            event.stopPropagation();
+            
+            const helps = {
+                scene: {
+                    title: '场景功能',
+                    text: '点击场景卡片可快速执行预设的设备联动。例如"回家模式"会自动打开灯光、空调等设备。'
+                },
+                device: {
+                    title: '设备控制',
+                    text: '点击设备卡片可进入详情页进行精细控制。点击右上角开关可快速开启/关闭设备。'
+                }
+            };
+            
+            const help = helps[type];
+            if (!help) return;
+            
+            document.getElementById('helpTitle').textContent = help.title;
+            document.getElementById('helpText').textContent = help.text;
+            
+            const tooltip = document.getElementById('helpTooltip');
+            const rect = event.target.getBoundingClientRect();
+            tooltip.style.left = `${rect.left}px`;
+            tooltip.style.top = `${rect.bottom + 8}px`;
+            tooltip.classList.add('show');
+        }
+        
+        // 隐藏帮助
+        function hideHelp() {
+            document.getElementById('helpTooltip').classList.remove('show');
+        }
+        
+        // 上下文帮助
+        function showContextHelp() {
+            const currentPage = document.querySelector('.page.active').id;
+            const helps = {
+                homePage: { title: '首页帮助', text: '在首页可以查看设备状态、执行场景、查看能耗统计。点击设备卡片可进入详情页。' },
+                messagePage: { title: '消息中心', text: '这里显示设备告警、系统通知、场景执行记录等消息。点击右上角可全部标记为已读。' },
+                settingsPage: { title: '设置帮助', text: '在设置页面可以管理家庭、成员、设备，以及配置通知、安全等选项。' }
+            };
+            
+            const help = helps[currentPage];
+            if (!help) return;
+            
+            document.getElementById('helpTitle').textContent = help.title;
+            document.getElementById('helpText').textContent = help.text;
+            
+            const tooltip = document.getElementById('helpTooltip');
+            const btn = document.getElementById('helpBtn');
+            const rect = btn.getBoundingClientRect();
+            tooltip.style.left = `${rect.left - 200}px`;
+            tooltip.style.top = `${rect.top - 120}px`;
+            tooltip.classList.add('show');
+        }
+        
+        // 加载设备
+        async function loadDevices() {
+            try {
+                const response = await fetch(`${API_BASE}/api/devices`);
+                devices = await response.json();
+            } catch (error) {
+                console.error('加载设备失败:', error);
+                // 使用模拟数据
+                devices = [
+                    { id: 1, name: '客厅灯', type: 'light', status: 'online', config: { power: true, brightness: 80 } },
+                    { id: 2, name: '空调', type: 'ac', status: 'online', config: { power: true, temperature: 24, mode: 'cool' } },
+                    { id: 3, name: '电视', type: 'tv', status: 'offline', config: { power: false } },
+                    { id: 4, name: '窗帘', type: 'curtain', status: 'online', config: { position: 50 } },
+                    { id: 5, name: '空气净化器', type: 'purifier', status: 'online', config: { power: true, speed: 'auto' } },
+                    { id: 6, name: '智能音箱', type: 'speaker', status: 'online', config: { power: true, volume: 30 } }
+                ];
+            }
+            renderDevices();
+        }
+        
+        // 渲染设备
+        function renderDevices() {
+            const grid = document.getElementById('deviceGrid');
+            grid.innerHTML = devices.map(device => `
+                <div class="device-card ${device.config.power ? 'active' : ''}" onclick="showDeviceDetail(${device.id}, event)">
+                    <div class="device-icon">${getDeviceIcon(device.type)}</div>
+                    <div class="device-name">${device.name}</div>
+                    <div class="device-status">${device.config.power ? '已开启' : '已关闭'}</div>
+                    <div class="device-toggle ${device.config.power ? 'active' : ''}" 
+                         onclick="event.stopPropagation(); toggleDevice(${device.id}, event)"></div>
+                </div>
+            `).join('');
+            
+            // 重新绑定涟漪效果
+            setupRippleEffect();
+        }
+        
+        // 获取设备图标
+        function getDeviceIcon(type) {
+            const icons = {
+                light: '💡',
+                ac: '❄️',
+                tv: '📺',
+                curtain: '🪟',
+                purifier: '🌬️',
+                speaker: '🔊',
+                lock: '🔒',
+                camera: '📷',
+                sensor: '📡'
+            };
+            return icons[type] || '📱';
+        }
+        
+        // 切换设备
+        async function toggleDevice(deviceId, event) {
+            const device = devices.find(d => d.id === deviceId);
+            if (!device) return;
+            
+            device.config.power = !device.config.power;
+            
+            try {
+                await fetch(`${API_BASE}/api/devices/${deviceId}/control`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ power: device.config.power })
+                });
+            } catch (error) {
+                console.error('控制设备失败:', error);
+            }
+            
+            renderDevices();
+            showFeedback();
+            showToast(device.config.power ? '设备已开启' : '设备已关闭');
+        }
+        
+        // 显示设备详情
+        function showDeviceDetail(deviceId, event) {
+            showToast('设备详情页功能开发中');
+        }
+        
+        // 执行场景
+        async function executeScene(scene, event) {
+            const names = {
+                home: '回家模式',
+                sleep: '睡眠模式',
+                leave: '离家模式',
+                movie: '观影模式'
+            };
+            
+            showToast(`正在执行${names[scene]}...`);
+            
+            try {
+                await fetch(`${API_BASE}/api/scenes/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ scene })
+                });
+            } catch (error) {
+                console.error('执行场景失败:', error);
+            }
+            
+            setTimeout(() => {
+                showFeedback();
+                showToast(`${names[scene]}执行成功`);
+            }, 1000);
+        }
+        
+        // 加载消息
+        function loadMessages() {
+            const messages = [
+                { type: 'info', title: '系统更新', text: '应用已更新至v5.0版本', time: '10分钟前' },
+                { type: 'warning', title: '设备告警', text: '空调温度异常，请检查', time: '1小时前' },
+                { type: 'success', title: '场景执行', text: '回家模式已成功执行', time: '2小时前' },
+                { type: 'info', title: '家庭成员', text: '李四加入了家庭', time: '昨天' },
+                { type: 'danger', title: '安全提醒', text: '检测到异常开门', time: '昨天' }
+            ];
+            
+            const list = document.getElementById('messageList');
+            list.innerHTML = messages.map(msg => `
+                <div class="message-item">
+                    <div class="message-icon ${msg.type}">${getMessageIcon(msg.type)}</div>
+                    <div class="message-content">
+                        <div class="message-title">${msg.title}</div>
+                        <div class="message-text">${msg.text}</div>
+                        <div class="message-time">${msg.time}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 获取消息图标
+        function getMessageIcon(type) {
+            const icons = {
+                info: 'ℹ️',
+                warning: '⚠️',
+                danger: '🚨',
+                success: '✅'
+            };
+            return icons[type] || 'ℹ️';
+        }
+        
+        // 标记全部已读
+        function markAllRead() {
+            showFeedback();
+            showToast('已全部标记为已读');
+            document.querySelector('.badge').style.display = 'none';
+        }
+        
+        // 切换设置
+        function toggleSetting(element, name) {
+            element.classList.toggle('active');
+            showFeedback();
+            showToast(`${name}已${element.classList.contains('active') ? '开启' : '关闭'}`);
+        }
+        
+        // 显示页面
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            // 更新导航状态
+            const navItems = document.querySelectorAll('.nav-item');
+            if (pageId === 'homePage') navItems[0].classList.add('active');
+            else if (pageId === 'messagePage') navItems[1].classList.add('active');
+            else if (pageId === 'settingsPage') navItems[2].classList.add('active');
+            
+            // 隐藏帮助提示
+            hideHelp();
+        }
+        
+        // 切换深色模式
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            
+            // 更新设置页的开关状态
+            const toggle = document.getElementById('darkModeToggle');
+            if (toggle) {
+                toggle.classList.toggle('active', isDark);
+            }
+            
+            showFeedback();
+            showToast(isDark ? '已开启深色模式' : '已关闭深色模式');
+        }
+        
+        // 显示Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+        
+        // 点击其他地方关闭帮助提示
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.help-tooltip') && !e.target.closest('.help-btn') && !e.target.closest('.card-help')) {
+                hideHelp();
+            }
+        });
+    </script>
+</body>
+</html>
