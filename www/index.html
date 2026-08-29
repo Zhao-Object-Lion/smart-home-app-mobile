@@ -584,6 +584,8 @@
             cursor: pointer;
             transition: all var(--transition-normal);
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
         
         .scene-card:active {
@@ -689,6 +691,8 @@
             padding: 8px;
             cursor: pointer;
             transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
         }
         
         .nav-icon {
@@ -738,6 +742,8 @@
             border-bottom: 1px solid var(--border-color);
             cursor: pointer;
             transition: background var(--transition-fast);
+            position: relative;
+            overflow: hidden;
         }
         
         .settings-item:last-child {
@@ -938,6 +944,306 @@
             font-size: 11px;
             color: var(--text-muted);
         }
+
+        .message-item.unread {
+            border-left: 3px solid var(--primary-color);
+        }
+
+        /* 设备详情页 */
+        .detail-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 20px;
+            padding-top: 40px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .detail-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .detail-device-info {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 24px 20px 32px;
+            text-align: center;
+        }
+
+        .detail-device-icon {
+            font-size: 72px;
+            margin-bottom: 12px;
+        }
+
+        .detail-device-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .detail-device-status {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .detail-section {
+            margin: 16px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .control-row:last-child {
+            border-bottom: none;
+        }
+
+        .control-label {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .control-value {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* 滑块样式 */
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .slider-label {
+            font-size: 14px;
+            color: var(--text-primary);
+            min-width: 60px;
+        }
+
+        .slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border-color);
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(102,126,234,0.4);
+            transition: transform var(--transition-fast);
+        }
+
+        .slider::-webkit-slider-thumb:active {
+            transform: scale(1.1);
+        }
+
+        .slider-value {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: 600;
+            min-width: 40px;
+            text-align: right;
+        }
+
+        /* 模式选择 */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .mode-btn {
+            padding: 14px 8px;
+            border-radius: 12px;
+            background: var(--bg-primary);
+            border: 2px solid transparent;
+            font-size: 13px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .mode-btn:active {
+            transform: scale(0.96);
+        }
+
+        .mode-btn.disabled-el,
+        .slider:disabled,
+        .settings-toggle.disabled-el {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .mode-btn.active {
+            background: rgba(102,126,234,0.1);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .mode-icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Loading */
+        .loading-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .loading-mask.show {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 骨架屏 */
+        .skeleton {
+            background: linear-gradient(90deg, var(--border-color) 25%, var(--bg-primary) 50%, var(--border-color) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* 设备离线状态 */
+        .device-card.offline {
+            opacity: 0.55;
+        }
+
+        .device-card.offline::after {
+            content: '离线';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--text-muted);
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        /* 房间筛选 */
+        .room-filter {
+            display: flex;
+            gap: 8px;
+            padding: 0 16px 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .room-filter::-webkit-scrollbar {
+            display: none;
+        }
+
+        .room-chip {
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .room-chip:active {
+            transform: scale(0.95);
+        }
+
+        .room-chip.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* 页面内容底部留白避免被导航遮挡 */
+        .page {
+            padding-bottom: 88px;
+        }
     </style>
 </head>
 <body>
@@ -1067,6 +1373,9 @@
                     我的设备
                     <button class="card-help" onclick="showHelp('device', event)">?</button>
                 </div>
+                <div class="room-filter" id="roomFilter">
+                    <!-- 房间筛选通过JS动态生成 -->
+                </div>
                 <div class="device-grid" id="deviceGrid">
                     <!-- 设备卡片将通过JS动态生成 -->
                 </div>
@@ -1075,30 +1384,39 @@
         
         <!-- 消息中心页 -->
         <div id="messagePage" class="page">
-            <div class="header">
-                <div class="header-content">
-                    <div>
-                        <div class="header-title">消息中心</div>
-                        <div class="header-subtitle">3条未读消息</div>
-                    </div>
-                    <div class="header-actions">
-                        <button class="header-btn" onclick="markAllRead()">✓</button>
-                    </div>
+            <div class="detail-header">
+                <button class="back-btn" onclick="showPage('homePage')">‹</button>
+                <div style="flex:1">
+                    <div class="detail-title">消息中心</div>
+                    <div class="header-subtitle" id="unreadCountLabel" style="opacity:0.9;font-size:13px;margin-top:2px">3条未读消息</div>
                 </div>
+                <button class="header-btn" onclick="markAllRead()" style="margin:0;background:rgba(255,255,255,0.2)">✓</button>
             </div>
             
             <div class="message-list" id="messageList">
                 <!-- 消息列表将通过JS动态生成 -->
             </div>
         </div>
+
+        <!-- 设备详情页 -->
+        <div id="deviceDetailPage" class="page">
+            <div class="detail-header">
+                <button class="back-btn" onclick="showPage('homePage')">‹</button>
+                <div style="flex:1">
+                    <div class="detail-title" id="detailHeaderName">设备详情</div>
+                </div>
+            </div>
+            <div id="deviceDetailContent">
+                <!-- 详情内容通过JS动态生成 -->
+            </div>
+        </div>
         
         <!-- 设置页 -->
         <div id="settingsPage" class="page">
-            <div class="header">
-                <div class="header-content">
-                    <div>
-                        <div class="header-title">设置</div>
-                    </div>
+            <div class="detail-header">
+                <button class="back-btn" onclick="showPage('homePage')">‹</button>
+                <div style="flex:1">
+                    <div class="detail-title">设置</div>
                 </div>
             </div>
             
@@ -1206,392 +1524,1051 @@
     
     <!-- Toast -->
     <div class="toast" id="toast"></div>
+
+    <!-- Loading 遮罩 -->
+    <div class="loading-mask" id="loadingMask">
+        <div class="loading-spinner"></div>
+    </div>
     
     <script>
-        // API配置
-        const API_BASE = 'http://10.0.2.2:3000';
-        let currentSlide = 0;
-        const totalSlides = 4;
-        let devices = [];
-        
-        // 初始化
-        document.addEventListener('DOMContentLoaded', () => {
-            checkFirstLaunch();
-            loadDevices();
-            loadMessages();
-            setupOfflineDetection();
-            setupRippleEffect();
-        });
-        
-        // 检查是否首次启动
-        function checkFirstLaunch() {
-            const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding');
-            if (!hasSeenOnboarding) {
-                document.getElementById('onboarding').classList.remove('hidden');
-            } else {
+        // ============================================================
+        // 1. 常量配置（消除魔法值，集中管理）
+        // ============================================================
+        const CONFIG = {
+            API_BASE: 'http://10.0.2.2:3000',
+            REQUEST_TIMEOUT: 8000,
+            ONBOARDING_SLIDES: 4,
+            TOAST_DURATION: 2000,
+            FEEDBACK_DURATION: 1000,
+            RIPPLE_DURATION: 600,
+            STORAGE_KEYS: {
+                ONBOARDING: 'hasSeenOnboarding',
+                DARK_MODE: 'darkMode',
+                SETTINGS: 'appSettings',
+                MESSAGES: 'cachedMessages',
+                UNREAD_COUNT: 'unreadCount'
+            },
+            DEVICE_ICONS: {
+                light: '💡', ac: '❄️', tv: '📺', curtain: '🪟',
+                purifier: '🌬️', speaker: '🔊', lock: '🔒',
+                camera: '📷', sensor: '📡', humidifier: '💧',
+                heater: '🔥', fan: '🌀', router: '📶'
+            },
+            MESSAGE_ICONS: {
+                info: 'ℹ️', warning: '⚠️', danger: '🚨', success: '✅'
+            },
+            SCENE_NAMES: {
+                home: '回家模式', sleep: '睡眠模式',
+                leave: '离家模式', movie: '观影模式'
+            },
+            HELP_CONTENT: {
+                scene: { title: '场景功能', text: '点击场景卡片可快速执行预设的设备联动。例如"回家模式"会自动打开灯光、空调等设备。' },
+                device: { title: '设备控制', text: '点击设备卡片可进入详情页进行精细控制。点击右上角开关可快速开启/关闭设备；点击房间筛选可快速定位指定房间设备。' }
+            },
+            PAGE_HELP: {
+                homePage: { title: '首页帮助', text: '在首页可以查看设备状态、执行场景、查看能耗统计。点击设备卡片可进入详情页，使用房间筛选快速定位设备。' },
+                messagePage: { title: '消息中心', text: '这里显示设备告警、系统通知、场景执行记录等消息。带左边框的为未读消息，点击右上角可全部标记为已读。' },
+                settingsPage: { title: '设置帮助', text: '在设置页面可以管理家庭、成员、设备，以及配置通知、深色模式等选项，所有设置会自动保存。' },
+                deviceDetailPage: { title: '设备详情', text: '在此页面可以精细控制设备参数，如亮度、温度、模式、音量等。所有操作自动保存并同步。' }
+            },
+            DEFAULT_ROOMS: ['全部', '客厅', '卧室', '厨房', '书房', '浴室'],
+            DEFAULT_AC_MODES: [
+                { key: 'cool', label: '制冷', icon: '❄️' },
+                { key: 'heat', label: '制热', icon: '🔥' },
+                { key: 'auto', label: '自动', icon: '🔄' },
+                { key: 'dry', label: '除湿', icon: '💧' },
+                { key: 'fan', label: '送风', icon: '🌀' },
+                { key: 'off', label: '关闭', icon: '⏸️' }
+            ],
+            DEFAULT_PURIFIER_SPEEDS: [
+                { key: 'low', label: '低速', icon: '🍃' },
+                { key: 'medium', label: '中速', icon: '🌿' },
+                { key: 'high', label: '高速', icon: '💨' },
+                { key: 'auto', label: '自动', icon: '🔄' },
+                { key: 'sleep', label: '睡眠', icon: '🌙' },
+                { key: 'off', label: '关闭', icon: '⏸️' }
+            ],
+            ANIMATION: {
+                TRANSITION_FAST: '0.15s ease',
+                TRANSITION_NORMAL: '0.3s ease'
+            }
+        };
+
+        // ============================================================
+        // 2. 工具函数库（防抖、节流、缓存）
+        // ============================================================
+        const Utils = {
+            debounce(fn, delay = 300) {
+                let timer = null;
+                return function (...args) {
+                    clearTimeout(timer);
+                    timer = setTimeout(() => fn.apply(this, args), delay);
+                };
+            },
+            throttle(fn, delay = 300) {
+                let last = 0;
+                return function (...args) {
+                    const now = Date.now();
+                    if (now - last >= delay) {
+                        last = now;
+                        fn.apply(this, args);
+                    }
+                };
+            },
+            safeGet(obj, path, defaultValue = null) {
+                return path.split('.').reduce((acc, key) =>
+                    (acc && acc[key] !== undefined) ? acc[key] : defaultValue, obj);
+            },
+            generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+            }
+        };
+
+        // ============================================================
+        // 3. 存储管理（统一 localStorage 操作）
+        // ============================================================
+        const Storage = {
+            get(key, defaultValue = null) {
+                try {
+                    const value = localStorage.getItem(key);
+                    return value === null ? defaultValue : JSON.parse(value);
+                } catch (e) {
+                    console.warn('Storage get error:', key, e);
+                    return defaultValue;
+                }
+            },
+            set(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                    return true;
+                } catch (e) {
+                    console.warn('Storage set error:', key, e);
+                    return false;
+                }
+            },
+            remove(key) { localStorage.removeItem(key); }
+        };
+
+        // ============================================================
+        // 4. 应用状态管理
+        // ============================================================
+        const AppState = {
+            currentSlide: 0,
+            devices: [],
+            currentRoom: '全部',
+            currentDeviceId: null,
+            messages: [],
+            unreadCount: 0,
+            settings: {
+                pushNotify: true,
+                deviceAlert: true,
+                emailNotify: false
+            },
+            toastTimer: null
+        };
+
+        // ============================================================
+        // 5. API 封装（超时、错误处理、Loading、缓存）
+        // ============================================================
+        const API = {
+            requestCache: new Map(),
+
+            async request(url, options = {}, { showLoading = false, useCache = false, cacheTTL = 60000 } = {}) {
+                const cacheKey = `${options.method || 'GET'}:${url}`;
+
+                // 缓存优先（GET 请求）
+                if (useCache && !options.method) {
+                    const cached = this.requestCache.get(cacheKey);
+                    if (cached && Date.now() - cached.time < cacheTTL) {
+                        return cached.data;
+                    }
+                }
+
+                if (showLoading) UI.showLoading();
+
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT);
+
+                    const response = await fetch(url, {
+                        ...options,
+                        signal: controller.signal,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...(options.headers || {})
+                        }
+                    });
+
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const data = await response.json();
+
+                    // 写入缓存
+                    if (useCache && !options.method) {
+                        this.requestCache.set(cacheKey, { data, time: Date.now() });
+                    }
+
+                    return data;
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        console.warn('API 超时:', url);
+                        throw new Error('请求超时，请稍后重试');
+                    }
+                    console.warn('API 请求失败:', url, error.message);
+                    throw error;
+                } finally {
+                    if (showLoading) UI.hideLoading();
+                }
+            },
+
+            async getDevices() {
+                try {
+                    return await this.request(`${CONFIG.API_BASE}/api/devices`, {}, { useCache: true });
+                } catch (e) {
+                    // 降级使用模拟数据（带房间信息）
+                    return [
+                        { id: 1, name: '客厅灯', type: 'light', room: '客厅', status: 'online', config: { power: true, brightness: 80 } },
+                        { id: 2, name: '客厅空调', type: 'ac', room: '客厅', status: 'online', config: { power: true, temperature: 24, mode: 'cool' } },
+                        { id: 3, name: '电视', type: 'tv', room: '客厅', status: 'offline', config: { power: false } },
+                        { id: 4, name: '卧室窗帘', type: 'curtain', room: '卧室', status: 'online', config: { position: 50 } },
+                        { id: 5, name: '空气净化器', type: 'purifier', room: '客厅', status: 'online', config: { power: true, speed: 'auto' } },
+                        { id: 6, name: '卧室音响', type: 'speaker', room: '卧室', status: 'online', config: { power: true, volume: 30 } },
+                        { id: 7, name: '书房灯', type: 'light', room: '书房', status: 'online', config: { power: false, brightness: 60 } },
+                        { id: 8, name: '浴室换气扇', type: 'fan', room: '浴室', status: 'online', config: { power: false, speed: 2 } }
+                    ];
+                }
+            },
+
+            async controlDevice(deviceId, params) {
+                try {
+                    return await this.request(
+                        `${CONFIG.API_BASE}/api/devices/${deviceId}/control`,
+                        { method: 'POST', body: JSON.stringify(params) }
+                    );
+                } catch (e) {
+                    // 静默失败，前端已乐观更新
+                    return { success: true };
+                }
+            },
+
+            async executeScene(sceneKey) {
+                try {
+                    return await this.request(
+                        `${CONFIG.API_BASE}/api/scenes/execute`,
+                        { method: 'POST', body: JSON.stringify({ scene: sceneKey }) }
+                    );
+                } catch (e) {
+                    return { success: true };
+                }
+            }
+        };
+
+        // ============================================================
+        // 6. UI 操作统一封装
+        // ============================================================
+        const UI = {
+            showLoading() { document.getElementById('loadingMask').classList.add('show'); },
+            hideLoading() { document.getElementById('loadingMask').classList.remove('show'); },
+
+            showFeedback(icon = '✓') {
+                const feedback = document.getElementById('feedbackSuccess');
+                feedback.textContent = icon;
+                feedback.classList.add('show');
+                setTimeout(() => feedback.classList.remove('show'), CONFIG.FEEDBACK_DURATION);
+            },
+
+            showToast(message) {
+                // Toast 去重：新消息重置定时器
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                if (AppState.toastTimer) clearTimeout(AppState.toastTimer);
+                AppState.toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                    AppState.toastTimer = null;
+                }, CONFIG.TOAST_DURATION);
+            },
+
+            showHelp(type, event) {
+                event.stopPropagation();
+                const help = CONFIG.HELP_CONTENT[type];
+                if (!help) return;
+                document.getElementById('helpTitle').textContent = help.title;
+                document.getElementById('helpText').textContent = help.text;
+                const tooltip = document.getElementById('helpTooltip');
+                const rect = event.target.getBoundingClientRect();
+                tooltip.style.left = `${rect.left}px`;
+                tooltip.style.top = `${rect.bottom + 8}px`;
+                tooltip.classList.add('show');
+            },
+
+            hideHelp() {
+                document.getElementById('helpTooltip').classList.remove('show');
+            },
+
+            showContextHelp() {
+                const currentPage = document.querySelector('.page.active')?.id;
+                const help = CONFIG.PAGE_HELP[currentPage];
+                if (!help) return;
+                document.getElementById('helpTitle').textContent = help.title;
+                document.getElementById('helpText').textContent = help.text;
+                const tooltip = document.getElementById('helpTooltip');
+                const btn = document.getElementById('helpBtn');
+                const rect = btn.getBoundingClientRect();
+                tooltip.style.left = `${Math.max(16, rect.left - 200)}px`;
+                tooltip.style.top = `${Math.max(16, rect.top - 120)}px`;
+                tooltip.classList.add('show');
+            },
+
+            updateUnreadBadge() {
+                const badge = document.querySelector('.header-btn .badge');
+                const label = document.getElementById('unreadCountLabel');
+                if (AppState.unreadCount > 0) {
+                    if (badge) {
+                        badge.style.display = 'flex';
+                        badge.textContent = AppState.unreadCount > 99 ? '99+' : AppState.unreadCount;
+                    }
+                    if (label) label.textContent = `${AppState.unreadCount}条未读消息`;
+                } else {
+                    if (badge) badge.style.display = 'none';
+                    if (label) label.textContent = '暂无未读消息';
+                }
+            },
+
+            createRipple(event) {
+                const element = event.currentTarget;
+                const ripple = document.createElement('span');
+                const rect = element.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = event.clientX - rect.left - size / 2;
+                const y = event.clientY - rect.top - size / 2;
+                ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px;position:absolute;border-radius:50%;background:rgba(255,255,255,0.4);transform:scale(0);animation:ripple 0.6s ease-out;pointer-events:none;`;
+                element.appendChild(ripple);
+                setTimeout(() => ripple.remove(), CONFIG.RIPPLE_DURATION);
+            },
+
+            bindRipple() {
+                const elements = document.querySelectorAll('.device-card, .scene-card, .settings-item, .nav-item, .mode-btn, .room-chip');
+                elements.forEach(el => {
+                    if (el._rippleBound) return;
+                    el._rippleBound = true;
+                    el.addEventListener('click', UI.createRipple);
+                });
+            }
+        };
+
+        // ============================================================
+        // 7. 引导页管理
+        // ============================================================
+        const Onboarding = {
+            next() {
+                AppState.currentSlide++;
+                if (AppState.currentSlide >= CONFIG.ONBOARDING_SLIDES) {
+                    this.skip();
+                    return;
+                }
+                document.getElementById('onboardingSlides').style.transform =
+                    `translateX(-${AppState.currentSlide * 100}%)`;
+                document.getElementById('onboardingNext').textContent =
+                    (AppState.currentSlide === CONFIG.ONBOARDING_SLIDES - 1) ? '立即开始' : '下一步';
+                this.updateDots();
+            },
+
+            skip() {
                 document.getElementById('onboarding').classList.add('hidden');
+                Storage.set(CONFIG.STORAGE_KEYS.ONBOARDING, true);
+                UI.showFeedback('✓');
+            },
+
+            show() {
+                AppState.currentSlide = 0;
+                document.getElementById('onboarding').classList.remove('hidden');
+                document.getElementById('onboardingSlides').style.transform = 'translateX(0)';
+                document.getElementById('onboardingNext').textContent = '开始体验';
+                this.updateDots();
+            },
+
+            updateDots() {
+                document.querySelectorAll('.onboarding-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === AppState.currentSlide);
+                });
+            },
+
+            checkFirstLaunch() {
+                if (!Storage.get(CONFIG.STORAGE_KEYS.ONBOARDING, false)) {
+                    document.getElementById('onboarding').classList.remove('hidden');
+                }
             }
-        }
-        
-        // 引导页下一张
-        function nextSlide() {
-            currentSlide++;
-            if (currentSlide >= totalSlides) {
-                skipOnboarding();
-                return;
+        };
+
+        // ============================================================
+        // 8. 设备管理（列表、筛选、详情、控制）
+        // ============================================================
+        const DeviceManager = {
+            async load() {
+                AppState.devices = await API.getDevices();
+                this.renderRooms();
+                this.renderList();
+                this.updateStats();
+            },
+
+            getFilteredDevices() {
+                if (AppState.currentRoom === '全部') return AppState.devices;
+                return AppState.devices.filter(d => d.room === AppState.currentRoom);
+            },
+
+            renderRooms() {
+                // 从设备数据中提取真实房间 + 默认配置
+                const roomSet = new Set(CONFIG.DEFAULT_ROOMS);
+                AppState.devices.forEach(d => d.room && roomSet.add(d.room));
+                const rooms = Array.from(roomSet);
+                // "全部" 放最前面
+                rooms.sort((a, b) => {
+                    if (a === '全部') return -1;
+                    if (b === '全部') return 1;
+                    return 0;
+                });
+
+                document.getElementById('roomFilter').innerHTML = rooms.map(room => `
+                    <div class="room-chip ${AppState.currentRoom === room ? 'active' : ''}"
+                         onclick="DeviceManager.selectRoom('${room}')">${room}</div>
+                `).join('');
+                UI.bindRipple();
+            },
+
+            selectRoom(room) {
+                AppState.currentRoom = room;
+                this.renderRooms();
+                this.renderList();
+            },
+
+            renderList() {
+                const grid = document.getElementById('deviceGrid');
+                const list = this.getFilteredDevices();
+
+                if (list.length === 0) {
+                    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--text-muted);font-size:14px;">
+                        暂无设备
+                    </div>`;
+                    return;
+                }
+
+                grid.innerHTML = list.map(device => {
+                    const isOffline = device.status === 'offline';
+                    const isOn = !!device.config.power;
+                    return `
+                        <div class="device-card ${isOn ? 'active' : ''} ${isOffline ? 'offline' : ''}"
+                             onclick="DeviceManager.showDetail(${device.id})">
+                            <div class="device-icon">${this.getIcon(device.type)}</div>
+                            <div class="device-name">${device.name}</div>
+                            <div class="device-status">${isOffline ? '设备离线' : (isOn ? '已开启' : '已关闭')}</div>
+                            <div class="device-toggle ${isOn ? 'active' : ''}"
+                                 onclick="event.stopPropagation(); DeviceManager.toggle(${device.id})"></div>
+                        </div>
+                    `;
+                }).join('');
+                UI.bindRipple();
+            },
+
+            getIcon(type) {
+                return CONFIG.DEVICE_ICONS[type] || '📱';
+            },
+
+            findDevice(id) {
+                return AppState.devices.find(d => d.id === id);
+            },
+
+            // 防抖控制，避免滑块频繁请求
+            debouncedControl: Utils.debounce(async (deviceId, params) => {
+                await API.controlDevice(deviceId, params);
+            }, 400),
+
+            toggle(id) {
+                const device = this.findDevice(id);
+                if (!device) return;
+                if (device.status === 'offline') {
+                    UI.showToast('设备离线，无法操作');
+                    return;
+                }
+                device.config.power = !device.config.power;
+                // 乐观更新 UI
+                this.renderList();
+                this.updateStats();
+                UI.showFeedback();
+                UI.showToast(device.config.power ? `${device.name}已开启` : `${device.name}已关闭`);
+                // 异步同步后端
+                API.controlDevice(id, { power: device.config.power });
+                // 如果详情页打开的是此设备，同步更新
+                if (AppState.currentDeviceId === id) this.renderDetail();
+            },
+
+            // 通用参数更新（用于滑块、模式选择等）
+            updateConfig(id, key, value) {
+                const device = this.findDevice(id);
+                if (!device || device.status === 'offline') {
+                    UI.showToast('设备离线，无法操作');
+                    return;
+                }
+                device.config[key] = value;
+                // 详情页同步更新
+                if (AppState.currentDeviceId === id) this.renderDetail();
+                this.renderList();
+                this.updateStats();
+                this.debouncedControl(id, { [key]: value });
+            },
+
+            updateStats() {
+                const online = AppState.devices.filter(d => d.status === 'online');
+                const active = online.filter(d => d.config.power).length;
+                const offline = AppState.devices.length - online.length;
+                const tempDevice = AppState.devices.find(d => d.type === 'ac' && d.status === 'online');
+                const purifierDevice = AppState.devices.find(d => d.type === 'purifier' && d.status === 'online');
+
+                // 模拟能耗估算 = 活跃设备数 * 基础权重
+                const energy = (active * 0.72 + 1.2).toFixed(1);
+                const temp = tempDevice?.config?.temperature ?? 24;
+                const humidity = purifierDevice ? 55 : 65;
+
+                // 更新 4 个统计卡片
+                const statCards = document.querySelectorAll('.stat-card');
+                if (statCards.length >= 4) {
+                    statCards[0].querySelector('.stat-value').textContent = active;
+                    statCards[0].querySelector('.stat-change').textContent =
+                        offline > 0 ? `${offline}个离线` : '全部在线';
+                    statCards[0].querySelector('.stat-change').className =
+                        `stat-change ${offline > 0 ? 'negative' : 'positive'}`;
+
+                    statCards[1].querySelector('.stat-value').innerHTML =
+                        `${energy}<span style="font-size:14px">kWh</span>`;
+
+                    statCards[2].querySelector('.stat-value').textContent = `${temp}°C`;
+                    statCards[2].querySelector('.stat-change').textContent =
+                        (temp >= 22 && temp <= 26) ? '舒适' : (temp < 22 ? '偏冷' : '偏热');
+                    statCards[2].querySelector('.stat-change').className =
+                        `stat-change ${(temp >= 22 && temp <= 26) ? 'positive' : 'negative'}`;
+
+                    statCards[3].querySelector('.stat-value').textContent = `${humidity}%`;
+                    statCards[3].querySelector('.stat-change').textContent =
+                        (humidity >= 40 && humidity <= 70) ? '正常' : (humidity < 40 ? '干燥' : '潮湿');
+                }
+            },
+
+            showDetail(id) {
+                const device = this.findDevice(id);
+                if (!device) return;
+                AppState.currentDeviceId = id;
+                document.getElementById('detailHeaderName').textContent = device.name;
+                this.renderDetail();
+                showPage('deviceDetailPage');
+            },
+
+            renderDetail() {
+                const device = this.findDevice(AppState.currentDeviceId);
+                if (!device) return;
+                const isOffline = device.status === 'offline';
+                const isOn = !!device.config.power;
+
+                let controlsHTML = '';
+
+                // 根据设备类型渲染不同控制面板
+                switch (device.type) {
+                    case 'light':
+                        controlsHTML = this.renderLightControls(device, isOffline);
+                        break;
+                    case 'ac':
+                        controlsHTML = this.renderACControls(device, isOffline);
+                        break;
+                    case 'curtain':
+                        controlsHTML = this.renderCurtainControls(device, isOffline);
+                        break;
+                    case 'purifier':
+                        controlsHTML = this.renderPurifierControls(device, isOffline);
+                        break;
+                    case 'speaker':
+                        controlsHTML = this.renderSpeakerControls(device, isOffline);
+                        break;
+                    case 'tv':
+                        controlsHTML = this.renderTVControls(device, isOffline);
+                        break;
+                    case 'fan':
+                        controlsHTML = this.renderFanControls(device, isOffline);
+                        break;
+                    default:
+                        controlsHTML = this.renderGenericControls(device, isOffline);
+                }
+
+                document.getElementById('deviceDetailContent').innerHTML = `
+                    <div class="detail-device-info">
+                        <div class="detail-device-icon">${this.getIcon(device.type)}</div>
+                        <div class="detail-device-name">${device.name}</div>
+                        <div class="detail-device-status">
+                            ${isOffline ? '⚠️ 设备离线' : (isOn ? '● 运行中' : '○ 已关闭')}
+                            ${device.room ? ` · ${device.room}` : ''}
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-section-title">电源控制</div>
+                        <div class="control-row">
+                            <div class="control-label">电源开关</div>
+                            <div class="settings-toggle ${isOn ? 'active' : ''} ${isOffline ? 'disabled-el' : ''}"
+                                 onclick="DeviceManager.toggle(${device.id})"></div>
+                        </div>
+                    </div>
+
+                    ${controlsHTML}
+                `;
+                UI.bindRipple();
+            },
+
+            renderLightControls(device, disabled) {
+                const b = device.config.brightness ?? 80;
+                return `
+                    <div class="detail-section">
+                        <div class="detail-section-title">亮度调节</div>
+                        <div class="slider-container">
+                            <div class="slider-label">亮度</div>
+                            <input type="range" class="slider" min="0" max="100" value="${b}"
+                                ${disabled ? 'disabled' : ''}
+                                oninput="DeviceManager.updateSliderValue(${device.id}, 'brightness', this.value)">
+                            <div class="slider-value">${b}%</div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderACControls(device, disabled) {
+                const t = device.config.temperature ?? 24;
+                const m = device.config.mode ?? 'cool';
+                const modes = CONFIG.DEFAULT_AC_MODES;
+                const disCls = disabled ? 'disabled-el' : '';
+                const disAttr = disabled ? 'disabled' : '';
+                return `
+                    <div class="detail-section">
+                        <div class="detail-section-title">温度调节</div>
+                        <div class="slider-container">
+                            <div class="slider-label">温度</div>
+                            <input type="range" class="slider" min="16" max="30" value="${t}"
+                                ${disAttr}
+                                oninput="DeviceManager.updateSliderValue(${device.id}, 'temperature', this.value)">
+                            <div class="slider-value">${t}°C</div>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-section-title">运行模式</div>
+                        <div class="mode-grid">
+                            ${modes.map(mode => `
+                                <div class="mode-btn ${m === mode.key ? 'active' : ''} ${disCls}"
+                                     onclick="DeviceManager.updateConfig(${device.id},'mode','${mode.key}')">
+                                    <span class="mode-icon">${mode.icon}</span>${mode.label}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderCurtainControls(device, disabled) {
+                const p = device.config.position ?? 50;
+                return `
+                    <div class="detail-section">
+                        <div class="detail-section-title">开合控制</div>
+                        <div class="slider-container">
+                            <div class="slider-label">开合</div>
+                            <input type="range" class="slider" min="0" max="100" value="${p}"
+                                ${disabled ? 'disabled' : ''}
+                                oninput="DeviceManager.updateSliderValue(${device.id}, 'position', this.value)">
+                            <div class="slider-value">${p}%</div>
+                        </div>
+                        <div class="control-row" style="margin-top:8px">
+                            <div class="control-label">状态</div>
+                            <div class="control-value">${p === 0 ? '完全关闭' : (p === 100 ? '完全打开' : `开启 ${p}%`)}</div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderPurifierControls(device, disabled) {
+                const s = device.config.speed ?? 'auto';
+                const speeds = CONFIG.DEFAULT_PURIFIER_SPEEDS;
+                const disCls = disabled ? 'disabled-el' : '';
+                return `
+                    <div class="detail-section">
+                        <div class="detail-section-title">风速模式</div>
+                        <div class="mode-grid">
+                            ${speeds.map(sp => `
+                                <div class="mode-btn ${s === sp.key ? 'active' : ''} ${disCls}"
+                                     onclick="DeviceManager.updateConfig(${device.id},'speed','${sp.key}')">
+                                    <span class="mode-icon">${sp.icon}</span>${sp.label}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-section-title">环境信息</div>
+                        <div class="control-row">
+                            <div class="control-label">空气质量</div>
+                            <div class="control-value" style="color:var(--success-color);font-weight:600;">优 · PM2.5: 12</div>
+                        </div>
+                        <div class="control-row">
+                            <div class="control-label">滤芯寿命</div>
+                            <div class="control-value">72%</div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderSpeakerControls(device, disabled) {
+                const v = device.config.volume ?? 30;
+                return `
+                    <div class="detail-section">
+                        <div class="detail-section-title">音量控制</div>
+                        <div class="slider-container">
+                            <div class="slider-label">音量</div>
+                            <input type="range" class="slider" min="0" max="100" value="${v}"
+                                ${disabled ? 'disabled' : ''}
+                                oninput="DeviceManager.updateSliderValue(${device.id}, 'volume', this.value)">
+                            <div class="slider-value">${v}</div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderTVControls(device, disabled) {
+                return `
+                    <div class="detail-section">
+                        <div class="detail-section-title">快捷操作</div>
+                        <div class="control-row">
+                            <div class="control-label">当前频道</div>
+                            <div class="control-value">CCTV-1 综合</div>
+                        </div>
+                        <div class="control-row">
+                            <div class="control-label">音量</div>
+                            <div class="control-value">${device.config.volume ?? 20}</div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderFanControls(device, disabled) {
+                const s = device.config.speed ?? 2;
+                return `
+                    <div class="detail-section">
+                        <div class="detail-section-title">档位控制</div>
+                        <div class="slider-container">
+                            <div class="slider-label">档位</div>
+                            <input type="range" class="slider" min="1" max="5" value="${s}"
+                                ${disabled ? 'disabled' : ''}
+                                oninput="DeviceManager.updateSliderValue(${device.id}, 'speed', this.value)">
+                            <div class="slider-value">${s}档</div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderGenericControls(device, disabled) {
+                return `
+                    <div class="detail-section">
+                        <div class="detail-section-title">设备信息</div>
+                        <div class="control-row">
+                            <div class="control-label">设备类型</div>
+                            <div class="control-value">${device.type}</div>
+                        </div>
+                        <div class="control-row">
+                            <div class="control-label">设备状态</div>
+                            <div class="control-value">${device.status === 'online' ? '在线' : '离线'}</div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            updateSliderValue(deviceId, key, rawValue) {
+                const value = Number(rawValue);
+                this.updateConfig(deviceId, key, value);
             }
-            
-            const slides = document.getElementById('onboardingSlides');
-            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
-            
-            // 更新按钮文字
-            const btn = document.getElementById('onboardingNext');
-            if (currentSlide === totalSlides - 1) {
-                btn.textContent = '立即开始';
-            } else {
-                btn.textContent = '下一步';
+        };
+
+        // ============================================================
+        // 9. 消息管理
+        // ============================================================
+        const MessageManager = {
+            load() {
+                const cached = Storage.get(CONFIG.STORAGE_KEYS.MESSAGES, null);
+                AppState.messages = cached || [
+                    { id: 1, type: 'info', title: '系统更新', text: '应用已更新至v5.0版本，新增房间筛选和设备详情', time: '10分钟前', read: false },
+                    { id: 2, type: 'warning', title: '设备告警', text: '空调温度异常波动，建议检查', time: '1小时前', read: false },
+                    { id: 3, type: 'success', title: '场景执行', text: '回家模式已成功执行（6个设备联动）', time: '2小时前', read: false },
+                    { id: 4, type: 'info', title: '家庭成员', text: '李四加入了"我的家"家庭', time: '昨天', read: true },
+                    { id: 5, type: 'danger', title: '安全提醒', text: '检测到前门异常开锁事件', time: '昨天', read: true }
+                ];
+                AppState.unreadCount = Storage.get(
+                    CONFIG.STORAGE_KEYS.UNREAD_COUNT,
+                    AppState.messages.filter(m => !m.read).length
+                );
+                this.render();
+                UI.updateUnreadBadge();
+            },
+
+            render() {
+                const list = document.getElementById('messageList');
+                if (AppState.messages.length === 0) {
+                    list.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--text-muted);">
+                        <div style="font-size:48px;margin-bottom:12px;">📭</div>
+                        <div>暂无消息</div>
+                    </div>`;
+                    return;
+                }
+
+                list.innerHTML = AppState.messages.map(msg => `
+                    <div class="message-item ${msg.read ? '' : 'unread'}"
+                         onclick="MessageManager.markRead(${msg.id})">
+                        <div class="message-icon ${msg.type}">${this.getIcon(msg.type)}</div>
+                        <div class="message-content">
+                            <div class="message-title">
+                                ${msg.title}
+                                ${!msg.read ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--danger-color);margin-left:6px;vertical-align:middle;"></span>' : ''}
+                            </div>
+                            <div class="message-text">${msg.text}</div>
+                            <div class="message-time">${msg.time}</div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            getIcon(type) {
+                return CONFIG.MESSAGE_ICONS[type] || 'ℹ️';
+            },
+
+            markRead(id) {
+                const msg = AppState.messages.find(m => m.id === id);
+                if (msg && !msg.read) {
+                    msg.read = true;
+                    AppState.unreadCount = Math.max(0, AppState.unreadCount - 1);
+                    this.render();
+                    UI.updateUnreadBadge();
+                    Storage.set(CONFIG.STORAGE_KEYS.UNREAD_COUNT, AppState.unreadCount);
+                    Storage.set(CONFIG.STORAGE_KEYS.MESSAGES, AppState.messages);
+                }
+            },
+
+            markAllRead() {
+                AppState.messages.forEach(m => m.read = true);
+                AppState.unreadCount = 0;
+                this.render();
+                UI.updateUnreadBadge();
+                UI.showFeedback();
+                UI.showToast('已全部标记为已读');
+                Storage.set(CONFIG.STORAGE_KEYS.UNREAD_COUNT, 0);
+                Storage.set(CONFIG.STORAGE_KEYS.MESSAGES, AppState.messages);
             }
-            
-            // 更新指示器
-            updateDots();
+        };
+
+        // ============================================================
+        // 10. 场景管理
+        // ============================================================
+        const SceneManager = {
+            async execute(sceneKey, event) {
+                const name = CONFIG.SCENE_NAMES[sceneKey];
+                if (!name) return;
+
+                UI.showToast(`正在执行${name}...`);
+
+                // 乐观模拟场景联动效果
+                setTimeout(() => {
+                    this.simulateSceneEffect(sceneKey);
+                    UI.showFeedback();
+                    UI.showToast(`${name}执行成功`);
+                }, 800);
+
+                await API.executeScene(sceneKey);
+            },
+
+            simulateSceneEffect(sceneKey) {
+                switch (sceneKey) {
+                    case 'home':
+                        // 回家：开灯、开空调、开净化器
+                        AppState.devices.forEach(d => {
+                            if (d.status === 'offline') return;
+                            if (['light', 'ac', 'purifier'].includes(d.type)) d.config.power = true;
+                            if (d.type === 'ac') { d.config.temperature = 24; d.config.mode = 'cool'; }
+                        });
+                        break;
+                    case 'sleep':
+                        // 睡眠：关灯、关窗帘、空调夜间模式
+                        AppState.devices.forEach(d => {
+                            if (d.status === 'offline') return;
+                            if (d.type === 'light') d.config.power = false;
+                            if (d.type === 'curtain') d.config.position = 0;
+                            if (d.type === 'ac') { d.config.mode = 'sleep'; d.config.temperature = 26; }
+                            if (d.type === 'speaker') { d.config.volume = 10; }
+                        });
+                        break;
+                    case 'leave':
+                        // 离家：全部关闭
+                        AppState.devices.forEach(d => {
+                            if (d.status === 'offline') return;
+                            if (d.type !== 'camera' && d.type !== 'sensor') d.config.power = false;
+                            if (d.type === 'curtain') d.config.position = 0;
+                        });
+                        break;
+                    case 'movie':
+                        // 观影：关主灯、关窗帘、开电视、调音响
+                        AppState.devices.forEach(d => {
+                            if (d.status === 'offline') return;
+                            if (d.type === 'light' && d.room === '客厅') d.config.power = false;
+                            if (d.type === 'curtain') d.config.position = 0;
+                            if (d.type === 'tv') d.config.power = true;
+                            if (d.type === 'speaker') { d.config.power = true; d.config.volume = 45; }
+                        });
+                        break;
+                }
+                DeviceManager.renderList();
+                DeviceManager.updateStats();
+            }
+        };
+
+        // ============================================================
+        // 11. 主题 & 设置管理
+        // ============================================================
+        const ThemeManager = {
+            init() {
+                const isDark = Storage.get(CONFIG.STORAGE_KEYS.DARK_MODE, false);
+                if (isDark) {
+                    document.body.classList.add('dark-mode');
+                    const toggle = document.getElementById('darkModeToggle');
+                    if (toggle) toggle.classList.add('active');
+                }
+            },
+
+            toggle() {
+                const isDark = document.body.classList.toggle('dark-mode');
+                const toggle = document.getElementById('darkModeToggle');
+                if (toggle) toggle.classList.toggle('active', isDark);
+                Storage.set(CONFIG.STORAGE_KEYS.DARK_MODE, isDark);
+                UI.showFeedback();
+                UI.showToast(isDark ? '已开启深色模式' : '已关闭深色模式');
+            }
+        };
+
+        const SettingsManager = {
+            init() {
+                AppState.settings = {
+                    ...AppState.settings,
+                    ...Storage.get(CONFIG.STORAGE_KEYS.SETTINGS, {})
+                };
+                // 恢复开关状态
+                const toggles = document.querySelectorAll('.settings-group .settings-toggle[id!="darkModeToggle"]');
+                const initialStates = [AppState.settings.pushNotify, AppState.settings.deviceAlert, AppState.settings.emailNotify];
+                toggles.forEach((t, i) => {
+                    if (initialStates[i]) t.classList.add('active');
+                    else t.classList.remove('active');
+                });
+            },
+
+            toggle(element, name) {
+                element.classList.toggle('active');
+                const isActive = element.classList.contains('active');
+                // 映射到设置状态
+                const mapping = { '推送通知': 'pushNotify', '设备告警': 'deviceAlert', '邮件通知': 'emailNotify' };
+                const key = mapping[name];
+                if (key) {
+                    AppState.settings[key] = isActive;
+                    Storage.set(CONFIG.STORAGE_KEYS.SETTINGS, AppState.settings);
+                }
+                UI.showFeedback();
+                UI.showToast(`${name}已${isActive ? '开启' : '关闭'}`);
+            }
+        };
+
+        // ============================================================
+        // 12. 页面路由管理
+        // ============================================================
+        const NAV_MAP = {
+            homePage: 0, messagePage: 1, settingsPage: 2, deviceDetailPage: 0
+        };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+
+            const navIndex = NAV_MAP[pageId];
+            const navItems = document.querySelectorAll('.nav-item');
+            if (navIndex !== undefined && navItems[navIndex]) {
+                navItems[navIndex].classList.add('active');
+            }
+            UI.hideHelp();
+            // 滚动回顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        
-        // 跳过引导
-        function skipOnboarding() {
-            document.getElementById('onboarding').classList.add('hidden');
-            localStorage.setItem('hasSeenOnboarding', 'true');
-            showFeedback('✓');
-        }
-        
-        // 显示引导页
-        function showOnboarding() {
-            currentSlide = 0;
-            document.getElementById('onboarding').classList.remove('hidden');
-            document.getElementById('onboardingSlides').style.transform = 'translateX(0)';
-            document.getElementById('onboardingNext').textContent = '开始体验';
-            updateDots();
-        }
-        
-        // 更新指示器
-        function updateDots() {
-            const dots = document.querySelectorAll('.onboarding-dot');
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentSlide);
-            });
-        }
-        
-        // 离线检测
+
+        // ============================================================
+        // 13. 离线检测
+        // ============================================================
         function setupOfflineDetection() {
+            const showToastThrottled = Utils.throttle(msg => UI.showToast(msg), 3000);
             window.addEventListener('online', () => {
                 document.getElementById('offlineBanner').classList.remove('show');
-                showToast('网络已恢复');
+                showToastThrottled('网络已恢复');
+                // 重新加载设备数据
+                DeviceManager.load();
             });
-            
             window.addEventListener('offline', () => {
                 document.getElementById('offlineBanner').classList.add('show');
             });
-            
-            // 初始检查
             if (!navigator.onLine) {
                 document.getElementById('offlineBanner').classList.add('show');
             }
         }
-        
-        // 涟漪效果
-        function setupRippleEffect() {
-            document.querySelectorAll('.device-card, .scene-card, .settings-item, .nav-item').forEach(el => {
-                el.addEventListener('click', createRipple);
+
+        // ============================================================
+        // 14. 全局事件绑定 & 初始化
+        // ============================================================
+        function setupGlobalListeners() {
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.help-tooltip') && !e.target.closest('.help-btn') && !e.target.closest('.card-help')) {
+                    UI.hideHelp();
+                }
             });
         }
-        
-        function createRipple(event) {
-            const element = event.currentTarget;
-            const ripple = document.createElement('span');
-            const rect = element.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const x = event.clientX - rect.left - size / 2;
-            const y = event.clientY - rect.top - size / 2;
-            
-            ripple.style.width = ripple.style.height = `${size}px`;
-            ripple.style.left = `${x}px`;
-            ripple.style.top = `${y}px`;
-            ripple.classList.add('feedback-ripple');
-            
-            element.appendChild(ripple);
-            
-            setTimeout(() => ripple.remove(), 600);
+
+        function setupGlobals() {
+            // 为内联 onclick 绑定全局可访问函数
+            window.nextSlide = () => Onboarding.next();
+            window.skipOnboarding = () => Onboarding.skip();
+            window.showOnboarding = () => Onboarding.show();
+            window.showHelp = (t, e) => UI.showHelp(t, e);
+            window.hideHelp = () => UI.hideHelp();
+            window.showContextHelp = () => UI.showContextHelp();
+            window.toggleDevice = (id, e) => DeviceManager.toggle(id);
+            window.showDeviceDetail = (id, e) => DeviceManager.showDetail(id);
+            window.showPage = showPage;
+            window.toggleDarkMode = () => ThemeManager.toggle();
+            window.markAllRead = () => MessageManager.markAllRead();
+            window.toggleSetting = (el, name) => SettingsManager.toggle(el, name);
+            window.executeScene = (k, e) => SceneManager.execute(k, e);
+            window.DeviceManager = DeviceManager;
         }
-        
-        // 显示操作反馈
-        function showFeedback(icon = '✓') {
-            const feedback = document.getElementById('feedbackSuccess');
-            feedback.textContent = icon;
-            feedback.classList.add('show');
-            
-            setTimeout(() => {
-                feedback.classList.remove('show');
-            }, 1000);
-        }
-        
-        // 显示帮助提示
-        function showHelp(type, event) {
-            event.stopPropagation();
-            
-            const helps = {
-                scene: {
-                    title: '场景功能',
-                    text: '点击场景卡片可快速执行预设的设备联动。例如"回家模式"会自动打开灯光、空调等设备。'
-                },
-                device: {
-                    title: '设备控制',
-                    text: '点击设备卡片可进入详情页进行精细控制。点击右上角开关可快速开启/关闭设备。'
-                }
-            };
-            
-            const help = helps[type];
-            if (!help) return;
-            
-            document.getElementById('helpTitle').textContent = help.title;
-            document.getElementById('helpText').textContent = help.text;
-            
-            const tooltip = document.getElementById('helpTooltip');
-            const rect = event.target.getBoundingClientRect();
-            tooltip.style.left = `${rect.left}px`;
-            tooltip.style.top = `${rect.bottom + 8}px`;
-            tooltip.classList.add('show');
-        }
-        
-        // 隐藏帮助
-        function hideHelp() {
-            document.getElementById('helpTooltip').classList.remove('show');
-        }
-        
-        // 上下文帮助
-        function showContextHelp() {
-            const currentPage = document.querySelector('.page.active').id;
-            const helps = {
-                homePage: { title: '首页帮助', text: '在首页可以查看设备状态、执行场景、查看能耗统计。点击设备卡片可进入详情页。' },
-                messagePage: { title: '消息中心', text: '这里显示设备告警、系统通知、场景执行记录等消息。点击右上角可全部标记为已读。' },
-                settingsPage: { title: '设置帮助', text: '在设置页面可以管理家庭、成员、设备，以及配置通知、安全等选项。' }
-            };
-            
-            const help = helps[currentPage];
-            if (!help) return;
-            
-            document.getElementById('helpTitle').textContent = help.title;
-            document.getElementById('helpText').textContent = help.text;
-            
-            const tooltip = document.getElementById('helpTooltip');
-            const btn = document.getElementById('helpBtn');
-            const rect = btn.getBoundingClientRect();
-            tooltip.style.left = `${rect.left - 200}px`;
-            tooltip.style.top = `${rect.top - 120}px`;
-            tooltip.classList.add('show');
-        }
-        
-        // 加载设备
-        async function loadDevices() {
-            try {
-                const response = await fetch(`${API_BASE}/api/devices`);
-                devices = await response.json();
-            } catch (error) {
-                console.error('加载设备失败:', error);
-                // 使用模拟数据
-                devices = [
-                    { id: 1, name: '客厅灯', type: 'light', status: 'online', config: { power: true, brightness: 80 } },
-                    { id: 2, name: '空调', type: 'ac', status: 'online', config: { power: true, temperature: 24, mode: 'cool' } },
-                    { id: 3, name: '电视', type: 'tv', status: 'offline', config: { power: false } },
-                    { id: 4, name: '窗帘', type: 'curtain', status: 'online', config: { position: 50 } },
-                    { id: 5, name: '空气净化器', type: 'purifier', status: 'online', config: { power: true, speed: 'auto' } },
-                    { id: 6, name: '智能音箱', type: 'speaker', status: 'online', config: { power: true, volume: 30 } }
-                ];
-            }
-            renderDevices();
-        }
-        
-        // 渲染设备
-        function renderDevices() {
-            const grid = document.getElementById('deviceGrid');
-            grid.innerHTML = devices.map(device => `
-                <div class="device-card ${device.config.power ? 'active' : ''}" onclick="showDeviceDetail(${device.id}, event)">
-                    <div class="device-icon">${getDeviceIcon(device.type)}</div>
-                    <div class="device-name">${device.name}</div>
-                    <div class="device-status">${device.config.power ? '已开启' : '已关闭'}</div>
-                    <div class="device-toggle ${device.config.power ? 'active' : ''}" 
-                         onclick="event.stopPropagation(); toggleDevice(${device.id}, event)"></div>
-                </div>
-            `).join('');
-            
-            // 重新绑定涟漪效果
-            setupRippleEffect();
-        }
-        
-        // 获取设备图标
-        function getDeviceIcon(type) {
-            const icons = {
-                light: '💡',
-                ac: '❄️',
-                tv: '📺',
-                curtain: '🪟',
-                purifier: '🌬️',
-                speaker: '🔊',
-                lock: '🔒',
-                camera: '📷',
-                sensor: '📡'
-            };
-            return icons[type] || '📱';
-        }
-        
-        // 切换设备
-        async function toggleDevice(deviceId, event) {
-            const device = devices.find(d => d.id === deviceId);
-            if (!device) return;
-            
-            device.config.power = !device.config.power;
-            
-            try {
-                await fetch(`${API_BASE}/api/devices/${deviceId}/control`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ power: device.config.power })
-                });
-            } catch (error) {
-                console.error('控制设备失败:', error);
-            }
-            
-            renderDevices();
-            showFeedback();
-            showToast(device.config.power ? '设备已开启' : '设备已关闭');
-        }
-        
-        // 显示设备详情
-        function showDeviceDetail(deviceId, event) {
-            showToast('设备详情页功能开发中');
-        }
-        
-        // 执行场景
-        async function executeScene(scene, event) {
-            const names = {
-                home: '回家模式',
-                sleep: '睡眠模式',
-                leave: '离家模式',
-                movie: '观影模式'
-            };
-            
-            showToast(`正在执行${names[scene]}...`);
-            
-            try {
-                await fetch(`${API_BASE}/api/scenes/execute`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ scene })
-                });
-            } catch (error) {
-                console.error('执行场景失败:', error);
-            }
-            
-            setTimeout(() => {
-                showFeedback();
-                showToast(`${names[scene]}执行成功`);
-            }, 1000);
-        }
-        
-        // 加载消息
-        function loadMessages() {
-            const messages = [
-                { type: 'info', title: '系统更新', text: '应用已更新至v5.0版本', time: '10分钟前' },
-                { type: 'warning', title: '设备告警', text: '空调温度异常，请检查', time: '1小时前' },
-                { type: 'success', title: '场景执行', text: '回家模式已成功执行', time: '2小时前' },
-                { type: 'info', title: '家庭成员', text: '李四加入了家庭', time: '昨天' },
-                { type: 'danger', title: '安全提醒', text: '检测到异常开门', time: '昨天' }
-            ];
-            
-            const list = document.getElementById('messageList');
-            list.innerHTML = messages.map(msg => `
-                <div class="message-item">
-                    <div class="message-icon ${msg.type}">${getMessageIcon(msg.type)}</div>
-                    <div class="message-content">
-                        <div class="message-title">${msg.title}</div>
-                        <div class="message-text">${msg.text}</div>
-                        <div class="message-time">${msg.time}</div>
-                    </div>
-                </div>
-            `).join('');
-        }
-        
-        // 获取消息图标
-        function getMessageIcon(type) {
-            const icons = {
-                info: 'ℹ️',
-                warning: '⚠️',
-                danger: '🚨',
-                success: '✅'
-            };
-            return icons[type] || 'ℹ️';
-        }
-        
-        // 标记全部已读
-        function markAllRead() {
-            showFeedback();
-            showToast('已全部标记为已读');
-            document.querySelector('.badge').style.display = 'none';
-        }
-        
-        // 切换设置
-        function toggleSetting(element, name) {
-            element.classList.toggle('active');
-            showFeedback();
-            showToast(`${name}已${element.classList.contains('active') ? '开启' : '关闭'}`);
-        }
-        
-        // 显示页面
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            
-            document.getElementById(pageId).classList.add('active');
-            
-            // 更新导航状态
-            const navItems = document.querySelectorAll('.nav-item');
-            if (pageId === 'homePage') navItems[0].classList.add('active');
-            else if (pageId === 'messagePage') navItems[1].classList.add('active');
-            else if (pageId === 'settingsPage') navItems[2].classList.add('active');
-            
-            // 隐藏帮助提示
-            hideHelp();
-        }
-        
-        // 切换深色模式
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            
-            // 更新设置页的开关状态
-            const toggle = document.getElementById('darkModeToggle');
-            if (toggle) {
-                toggle.classList.toggle('active', isDark);
-            }
-            
-            showFeedback();
-            showToast(isDark ? '已开启深色模式' : '已关闭深色模式');
-        }
-        
-        // 显示Toast
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2000);
-        }
-        
-        // 点击其他地方关闭帮助提示
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.help-tooltip') && !e.target.closest('.help-btn') && !e.target.closest('.card-help')) {
-                hideHelp();
-            }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            setupGlobals();
+            setupGlobalListeners();
+
+            // 初始化（按顺序）
+            Onboarding.checkFirstLaunch();
+            ThemeManager.init();
+            SettingsManager.init();
+            setupOfflineDetection();
+
+            // 异步加载业务数据
+            await DeviceManager.load();
+            MessageManager.load();
+            UI.bindRipple();
         });
     </script>
 </body>
